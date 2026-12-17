@@ -19,4 +19,4 @@ Service, product and FAQ copy is local in `src/data/`. The public contact detail
 
 The site is configured for the repository URL `https://gkilusisa-commits.github.io/Unlocked-SA/`. Vite builds with the `/Unlocked-SA/` base path, and the app uses hash-based routes so direct navigation works on GitHub Pages.
 
-The `Deploy to GitHub Pages` workflow builds the site and publishes `dist/` whenever a commit is pushed to `main`. In the repository settings, choose **Settings → Pages → Build and deployment → Source → GitHub Actions**. The workflow copies `public/.nojekyll` into the published root.
+The production build is published on the `gh-pages` branch. In the repository settings, choose **Settings → Pages → Build and deployment → Source → Deploy from a branch**, then select **Branch: `gh-pages`** and **Folder: `/(root)`**. Rebuild with `npm run build`, then publish the contents of `dist/` to the root of `gh-pages`. The build includes `.nojekyll`.
