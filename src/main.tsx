@@ -1,6 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { BrowserRouter } from 'react-router-dom';
+import { HashRouter } from 'react-router-dom';
 import { FluentProvider, createLightTheme, type BrandVariants } from '@fluentui/react-components';
 import App from './app/App';
 import './styles/global.css';
@@ -15,7 +15,7 @@ const brandRamp: BrandVariants = {
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <FluentProvider theme={createLightTheme(brandRamp)} className="app-provider">
-      <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><App /></BrowserRouter>
+      <HashRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><App /></HashRouter>
     </FluentProvider>
   </React.StrictMode>
 );

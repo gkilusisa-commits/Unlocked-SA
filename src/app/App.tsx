@@ -18,6 +18,7 @@ const tel = 'tel:+27815395646';
 const whatsapp = 'https://wa.me/27815395646';
 const address = '116 Rabie Street, Fontainebleau, Randburg, 2032';
 const mapLink = 'https://maps.google.com/?q=116+Rabie+Street,+Fontainebleau,+Randburg,+2032';
+const asset = (path: string) => `${import.meta.env.BASE_URL}assets/${path}`;
 const navItems = [
   ['Home', '/'],
   ['Services', '/services'],
@@ -42,7 +43,7 @@ function usePageMeta(title: string, description: string) {
     setMeta('meta[name="description"]', 'name', 'description', description);
     setMeta('meta[property="og:title"]', 'property', 'og:title', `${title} | UNLOCKED SA`);
     setMeta('meta[property="og:description"]', 'property', 'og:description', description);
-    setMeta('meta[property="og:image"]', 'property', 'og:image', '/assets/unlocked-sa-social-cover.png');
+    setMeta('meta[property="og:image"]', 'property', 'og:image', asset('unlocked-sa-social-cover.png'));
   }, [title, description]);
 }
 
@@ -54,7 +55,7 @@ function Header() {
   return <header className="site-header">
     <div className="header-inner">
       <Link className="brand" to="/" aria-label="UNLOCKED SA home">
-        <img src="/assets/unlocked-sa-logo-mark.svg" alt="" />
+        <img src={asset('unlocked-sa-logo-mark.svg')} alt="" />
         <span>UNLOCKED <strong>SA</strong></span>
       </Link>
       <button className="menu-toggle" type="button" aria-expanded={open} aria-controls="primary-navigation" onClick={() => setOpen(!open)}>
@@ -73,7 +74,7 @@ function SiteFooter() {
   return <footer className="site-footer">
     <div className="footer-main">
       <div className="footer-brand">
-        <div className="footer-lockup"><img src="/assets/unlocked-sa-logo-mark.svg" alt="" /><strong>UNLOCKED <span>SA</span></strong></div>
+        <div className="footer-lockup"><img src={asset('unlocked-sa-logo-mark.svg')} alt="" /><strong>UNLOCKED <span>SA</span></strong></div>
         <p>Your local locksmith and key shop. Mobile callouts, 24 hours a day, 7 days a week.</p>
         <a className="footer-phone" href={tel}>{phone}</a>
       </div>
@@ -131,7 +132,7 @@ function HomePage() {
         <div className="hero-note"><LocationRegular aria-hidden="true" /> 116 Rabie Street, Fontainebleau · Walk-ins welcome</div>
       </div>
       <div className="hero-photo">
-        <img src="/assets/mobile-workshop-interior.jpg" alt="Unlocked SA mobile locksmith workshop van, equipped for on-site key cutting" />
+        <img src={asset('mobile-workshop-interior.jpg')} alt="Unlocked SA mobile locksmith workshop van, equipped for on-site key cutting" />
         <div className="hero-photo-label"><span className="status-dot" /> Fully equipped mobile workshop <strong>24/7</strong></div>
       </div>
       <div className="hero-index">ON THE SPOT <span>·</span> IN THE SHOP</div>
@@ -157,7 +158,7 @@ function HomePage() {
         <Link className="text-link" to="/about">Get to know us <ArrowRightRegular aria-hidden="true" /></Link>
       </div>
       <div className="about-preview-photo">
-        <img src="/assets/mobile-workshop-van.jpeg" alt="Unlocked SA's mobile workshop van stocked with key cutting equipment" loading="lazy" />
+        <img src={asset('mobile-workshop-van.jpeg')} alt="Unlocked SA's mobile workshop van stocked with key cutting equipment" loading="lazy" />
         <span>Mobile workshop, ready to come to you</span>
       </div>
     </section>
@@ -171,7 +172,7 @@ function HomePage() {
     </section>
 
     <section className="car-feature">
-      <div className="car-feature-image"><img src="/assets/car-key-handover.jpeg" alt="A newly cut car key being handed to its owner" loading="lazy" /><img className="car-feature-inset" src="/assets/car-keys-range.jpeg" alt="Selection of car remote and transponder keys" loading="lazy" /></div>
+      <div className="car-feature-image"><img src={asset('car-key-handover.jpeg')} alt="A newly cut car key being handed to its owner" loading="lazy" /><img className="car-feature-inset" src={asset('car-keys-range.jpeg')} alt="Selection of car remote and transponder keys" loading="lazy" /></div>
       <div className="car-feature-copy"><span className="eyebrow eyebrow-gold">CAR KEYS</span><h2>Back in your car, with a key that works.</h2><p>Lost your only key, or need a spare? We cut and programme car keys so your vehicle starts and locks like new.</p>
         <ul><li>Remote and flip keys</li><li>Smart and proximity keys</li><li>Transponder keys</li><li>Spare keys and lost-key replacement</li></ul>
         <Link className="button button-gold" to="/products">Explore car key services <ArrowRightRegular aria-hidden="true" /></Link>
@@ -183,7 +184,7 @@ function HomePage() {
         <ul><li>Key cutting for houses, cars and padlocks</li><li>Padlocks and key accessories</li><li>Straight advice from people who know keys</li></ul>
         <a className="button button-blue" href={mapLink} target="_blank" rel="noreferrer"><LocationRegular aria-hidden="true" /> Find us on Rabie Street</a>
       </div>
-      <div className="shop-photo-grid"><img className="shop-photo-wide" src="/assets/precision-key-cutting.jpeg" alt="A locksmith cutting a key using precision equipment" loading="lazy" /><img src="/assets/key-shop-display.jpeg" alt="Rows of key blanks in the key shop" loading="lazy" /><img src="/assets/key-wall.jpeg" alt="Wall of keys and key blanks at the shop" loading="lazy" /><img src="/assets/key-cutting-detail.jpeg" alt="Close-up of key cutting machinery" loading="lazy" /></div>
+      <div className="shop-photo-grid"><img className="shop-photo-wide" src={asset('precision-key-cutting.jpeg')} alt="A locksmith cutting a key using precision equipment" loading="lazy" /><img src={asset('key-shop-display.jpeg')} alt="Rows of key blanks in the key shop" loading="lazy" /><img src={asset('key-wall.jpeg')} alt="Wall of keys and key blanks at the shop" loading="lazy" /><img src={asset('key-cutting-detail.jpeg')} alt="Close-up of key cutting machinery" loading="lazy" /></div>
     </section>
 
     <section className="steps-section">
@@ -208,7 +209,7 @@ function HomePage() {
           <article><span><ShieldLockRegular /></span><h3>Businesses</h3><p>Keys and padlocks for offices, shops and storerooms.</p></article>
           <article><span><LocationRegular /></span><h3>Landlords and agents</h3><p>Extra keys and quick help between tenants.</p></article>
         </div>
-        <div className="audience-photo"><img src="/assets/classic-keys.jpeg" alt="A collection of traditional keys" loading="lazy" /><h3>Whatever the key, we’ve probably cut it before.</h3></div>
+        <div className="audience-photo"><img src={asset('classic-keys.jpeg')} alt="A collection of traditional keys" loading="lazy" /><h3>Whatever the key, we’ve probably cut it before.</h3></div>
       </div>
     </section>
 
@@ -241,7 +242,7 @@ function ServicesPage() {
 function AboutPage() {
   usePageMeta('About UNLOCKED SA', 'Meet your local locksmith and key shop in Fontainebleau, Randburg, with a fully equipped mobile workshop available 24/7.');
   return <main className="inner-page"><PageIntro eyebrow="ABOUT UNLOCKED SA" title="Your locksmith, on the spot or in the shop." copy="Unlocked SA is a locksmith and key shop in Fontainebleau, Randburg. Our mobile workshop brings key cutting and programming to you, 24/7." />
-    <section className="about-layout page-section"><div className="about-visual"><img src="/assets/mobile-workshop-interior.jpg" alt="Interior of the Unlocked SA mobile workshop, stocked with locksmith tools" /></div>
+    <section className="about-layout page-section"><div className="about-visual"><img src={asset('mobile-workshop-interior.jpg')} alt="Interior of the Unlocked SA mobile workshop, stocked with locksmith tools" /></div>
       <div className="about-copy"><span className="eyebrow">LOCAL. MOBILE. READY.</span><h2>Practical help for all kinds of keys.</h2><p>From spare house keys to replacement car keys, we work with a wide range of keys and key services. Walk into our shop on Rabie Street, or call and our fully equipped mobile workshop comes to you.</p><p>Locked out? We’re available any time, day or night. Tell us what you need and where you are, and we’ll talk through the next steps.</p><div className="fact-row"><span><strong>24/7</strong> Mobile callouts</span><span><strong>Randburg</strong> Local key shop</span></div><a className="button button-blue" href={tel}><CallRegular aria-hidden="true" /> Call {phone}</a></div>
     </section><Callout title="At home, at work or by your car." /></main>;
 }
@@ -256,7 +257,7 @@ function EmergencyPage() {
 function ProductsPage() {
   usePageMeta('Car Keys, House Keys & Key Cutting', 'Ask about car key programming, key cutting, house keys, padlocks and key accessories at UNLOCKED SA in Randburg.');
   return <main className="inner-page"><PageIntro eyebrow="EVERY KEY, EVERY SHAPE" title="From simple blades to smart keys." copy="Modern vehicles use a wide mix of key types. We work with the full range, so you don’t have to go back to the dealer." />
-    <section className="key-types-feature"><img src="/assets/car-key-types.jpg" alt="Range of remote and transponder car key types" /><img src="/assets/car-remote-closeup.jpg" alt="Close-up of a car remote key" /><div><span className="eyebrow eyebrow-gold">CAR KEYS · HOUSE KEYS · PADLOCKS</span><h2>Tell us what key you need.</h2><p>Ask us about spare keys, lost-key replacement, remotes, flip keys, transponders and more.</p><a className="button button-gold" href={tel}><CallRegular aria-hidden="true" /> Call {phone}</a></div></section>
+    <section className="key-types-feature"><img src={asset('car-key-types.jpg')} alt="Range of remote and transponder car key types" /><img src={asset('car-remote-closeup.jpg')} alt="Close-up of a car remote key" /><div><span className="eyebrow eyebrow-gold">CAR KEYS · HOUSE KEYS · PADLOCKS</span><h2>Tell us what key you need.</h2><p>Ask us about spare keys, lost-key replacement, remotes, flip keys, transponders and more.</p><a className="button button-gold" href={tel}><CallRegular aria-hidden="true" /> Call {phone}</a></div></section>
     <section className="page-section product-section"><SectionTitle eyebrow="KEYS FOR EVERYDAY" title="The right key, cut with care." copy="Visit our key shop at 116 Rabie Street, Fontainebleau, or call to ask about the key you need." /><ProductCards /><div className="notice"><KeyRegular aria-hidden="true" /><p>Not sure what kind of key you have? Give us a call and describe it, or bring it into the shop.</p></div></section><Callout title="Need a car key today?" text="Call to ask about car key programming and lost-key replacement." /></main>;
 }
 

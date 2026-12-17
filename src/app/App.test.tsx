@@ -75,14 +75,14 @@ describe('UNLOCKED SA routes and key interactions', () => {
     expect(document.title).toBe('Car Keys, House Keys & Key Cutting | UNLOCKED SA');
     expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toMatch(/key cutting/i);
     expect(document.querySelector('meta[property="og:title"]')).toHaveAttribute('content', 'Car Keys, House Keys & Key Cutting | UNLOCKED SA');
-    expect(document.querySelector('meta[property="og:image"]')).toHaveAttribute('content', '/assets/unlocked-sa-social-cover.png');
+    expect(document.querySelector('meta[property="og:image"]')).toHaveAttribute('content', '/Unlocked-SA/assets/unlocked-sa-social-cover.png');
   });
 
   it('shows the provided brand assets and verified key shop address', () => {
     renderAt('/');
-    expect(screen.getByRole('link', { name: 'UNLOCKED SA home' }).querySelector('img')).toHaveAttribute('src', '/assets/unlocked-sa-logo-mark.svg');
+    expect(screen.getByRole('link', { name: 'UNLOCKED SA home' }).querySelector('img')).toHaveAttribute('src', '/Unlocked-SA/assets/unlocked-sa-logo-mark.svg');
     expect(screen.getAllByText(/116 Rabie Street, Fontainebleau/).length).toBeGreaterThan(0);
     expect(screen.getAllByRole('link', { name: /whatsapp us/i })[0]).toHaveAttribute('href', 'https://wa.me/27815395646');
-    expect(screen.getByRole('img', { name: /mobile locksmith workshop van/i })).toHaveAttribute('src', '/assets/mobile-workshop-interior.jpg');
+    expect(screen.getByRole('img', { name: /mobile locksmith workshop van/i })).toHaveAttribute('src', '/Unlocked-SA/assets/mobile-workshop-interior.jpg');
   });
 });
