@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title">
+  <title id="title">Key shell and blade product photo placeholder</title>
+  <rect width="640" height="480" rx="28" fill="#eef1f5"/>
+  <circle cx="320" cy="228" r="151" fill="#e1e6ed"/>
+  <g transform="rotate(-33 320 220)">
+    <rect x="260" y="103" width="116" height="190" rx="42" fill="#28313c"/>
+    <rect x="274" y="117" width="88" height="162" rx="32" fill="#3c4653"/>
+    <circle cx="318" cy="159" r="14" fill="#f3b33d"/>
+    <circle cx="318" cy="207" r="14" fill="#e9edf2"/>
+    <path d="M291 294h54v116h-54z" fill="#a9b4c1"/>
+    <path d="M291 384h54v7h-54M291 365h54v7h-54M291 346h54v7h-54" stroke="#667281" stroke-width="7"/>
+  </g>
+  <text x="320" y="440" text-anchor="middle" fill="#596678" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="3">SUPPLIER PHOTO SLOT</text>
+</svg>

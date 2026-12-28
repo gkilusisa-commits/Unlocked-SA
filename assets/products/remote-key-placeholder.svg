@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title">
+  <title id="title">Remote key product photo placeholder</title>
+  <rect width="640" height="480" rx="28" fill="#eef1f5"/>
+  <circle cx="320" cy="228" r="151" fill="#e1e6ed"/>
+  <g transform="rotate(-24 320 226)">
+    <rect x="258" y="106" width="124" height="234" rx="54" fill="#232b35"/>
+    <rect x="272" y="120" width="96" height="206" rx="42" fill="#374250"/>
+    <circle cx="320" cy="167" r="17" fill="#f3b33d"/>
+    <circle cx="320" cy="222" r="17" fill="#e9edf2"/>
+    <circle cx="320" cy="277" r="17" fill="#e9edf2"/>
+    <path d="M302 337h36v62h-36z" fill="#a9b4c1"/>
+    <path d="M302 385h36v10h-36M302 375h36v6h-36M302 363h36v6h-36" fill="#667281"/>
+  </g>
+  <text x="320" y="440" text-anchor="middle" fill="#596678" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="3">SUPPLIER PHOTO SLOT</text>
+</svg>
