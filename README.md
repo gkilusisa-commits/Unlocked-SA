@@ -1,6 +1,6 @@
 # UNLOCKED SA website
 
-Mobile-first React, TypeScript and Vite website for UNLOCKED SA, a locksmith and key shop in Fontainebleau, Randburg. The site includes 24/7 mobile callout details, key cutting and car key programming information, and direct call/WhatsApp links. This is a static frontend with no backend, API, database, authentication, booking system, or checkout.
+Mobile-first React, TypeScript and Vite website for UNLOCKED SA, a locksmith and key shop in Fontainebleau, Randburg. Alongside locksmith services and direct call/WhatsApp links, the site includes a sample automotive parts catalog with vehicle fitment search and a WhatsApp enquiry cart. Product prices, availability and compatibility are illustrative and must be confirmed; the site does not take online payments.
 
 ## Local development
 
@@ -13,7 +13,7 @@ npm run build
 
 The site uses React Router for `/`, `/services`, `/about`, `/emergency-locksmith`, `/products`, `/faq`, and `/contact`, with a not-found view for other paths. `staticwebapp.config.json` configures the SPA fallback for Azure Static Web Apps.
 
-Service, product and FAQ copy is local in `src/data/`. The public contact details and service information are based on the supplied UNLOCKED SA company profile.
+Service, product and FAQ copy is local in `src/data/`. The product schema and sample listings are in `src/data/products.ts`. Replace the sample entries there with verified supplier data; supplier CSV files are not imported automatically and should be mapped to the `Product` type. Add supplier-approved product photos under `public/assets/products/` and set each product's `image` path relative to `public/` (for example, `assets/products/remote-key.jpg`). The public contact details and service information are based on the supplied UNLOCKED SA company profile.
 
 ## GitHub Pages
 

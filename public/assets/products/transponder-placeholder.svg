@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title">
+  <title id="title">Transponder chip product photo placeholder</title>
+  <rect width="640" height="480" rx="28" fill="#eef1f5"/>
+  <circle cx="320" cy="228" r="151" fill="#e1e6ed"/>
+  <rect x="194" y="130" width="252" height="176" rx="18" fill="#273140"/>
+  <rect x="213" y="149" width="214" height="138" rx="10" fill="#303c4a"/>
+  <rect x="258" y="180" width="124" height="78" rx="9" fill="#d6a64a"/>
+  <path d="M273 196h94M273 211h94M273 226h94M288 180v78M351 180v78" stroke="#f8dfa7" stroke-width="5"/>
+  <path d="M194 168h-34v20h34M194 250h-34v20h34M446 168h34v20h-34M446 250h34v20h-34" fill="#a9b4c1"/>
+  <text x="320" y="440" text-anchor="middle" fill="#596678" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="3">SUPPLIER PHOTO SLOT</text>
+</svg>

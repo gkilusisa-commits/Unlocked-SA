@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title">
+  <title id="title">Smart key product photo placeholder</title>
+  <rect width="640" height="480" rx="28" fill="#eef1f5"/>
+  <circle cx="320" cy="228" r="151" fill="#e1e6ed"/>
+  <path d="M320 83c-56 0-101 45-101 101v71c0 17 14 31 31 31h140c17 0 31-14 31-31v-71c0-56-45-101-101-101Z" fill="#273140"/>
+  <path d="M320 98c-47 0-85 38-85 85v69c0 9 7 16 16 16h138c9 0 16-7 16-16v-69c0-47-38-85-85-85Z" fill="#394554"/>
+  <circle cx="320" cy="156" r="19" fill="#f3b33d"/>
+  <path d="M286 213h68M286 250h68" stroke="#e9edf2" stroke-width="15" stroke-linecap="round"/>
+  <path d="M287 298h66v59c0 18-15 33-33 33s-33-15-33-33z" fill="#a9b4c1"/>
+  <text x="320" y="440" text-anchor="middle" fill="#596678" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="3">SUPPLIER PHOTO SLOT</text>
+</svg>

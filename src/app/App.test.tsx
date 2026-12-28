@@ -17,11 +17,11 @@ afterEach(() => cleanup());
 
 describe('UNLOCKED SA routes and key interactions', () => {
   it.each([
-    ['/', 'Locked out'],
+    ['/', 'Parts that fit'],
     ['/services', 'Every key service, under one roof.'],
     ['/about', 'Your locksmith, on the spot or in the shop.'],
     ['/emergency-locksmith', 'Locked out'],
-    ['/products', 'From simple blades to smart keys.'],
+    ['/products', 'Find your next key or part.'],
     ['/faq', 'Frequently asked questions.'],
     ['/contact', 'Locked out']
   ])('renders %s', (path, heading) => {
@@ -30,16 +30,22 @@ describe('UNLOCKED SA routes and key interactions', () => {
     expect(screen.getByRole('navigation', { name: 'Main navigation' })).toBeInTheDocument();
   });
 
-  it('routes the primary View Services action to services', () => {
+  it('routes the primary catalog action to products', () => {
     renderAt('/');
-    expect(screen.getByRole('link', { name: /see all services/i })).toHaveAttribute('href', '/services');
+    expect(screen.getByRole('link', { name: /browse catalog/i })).toHaveAttribute('href', '/products');
+  });
+
+  it('keeps the vehicle-finder action on the current HashRouter route', async () => {
+    const user = userEvent.setup();
+    renderAt('/');
+    await user.click(screen.getByRole('button', { name: /shop by vehicle/i }));
+    expect(screen.getByRole('heading', { name: /Parts that fit/i })).toBeInTheDocument();
   });
 
   it('uses the correct visible phone number and telephone href', () => {
     renderAt('/contact');
     const phoneLink = screen.getByRole('link', { name: /call \+27 81 539 5646/i });
     expect(phoneLink).toHaveAttribute('href', 'tel:+27815395646');
-    expect(screen.getByRole('link', { name: 'Call now' })).toHaveAttribute('href', 'tel:+27815395646');
     expect(screen.getAllByText('+27 81 539 5646').length).toBeGreaterThan(0);
   });
 
@@ -70,19 +76,62 @@ describe('UNLOCKED SA routes and key interactions', () => {
     expect(screen.getByRole('link', { name: /back to home/i })).toHaveAttribute('href', '/');
   });
 
-  it('updates page-specific browser and Open Graph metadata', () => {
+  it('updates catalog browser and Open Graph metadata', () => {
     renderAt('/products');
-    expect(document.title).toBe('Car Keys, House Keys & Key Cutting | UNLOCKED SA');
-    expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toMatch(/key cutting/i);
-    expect(document.querySelector('meta[property="og:title"]')).toHaveAttribute('content', 'Car Keys, House Keys & Key Cutting | UNLOCKED SA');
+    expect(document.title).toBe('Automotive Key & Supplies Catalog | UNLOCKED SA');
+    expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toMatch(/replacement car keys/i);
+    expect(document.querySelector('meta[property="og:title"]')).toHaveAttribute('content', 'Automotive Key & Supplies Catalog | UNLOCKED SA');
     expect(document.querySelector('meta[property="og:image"]')).toHaveAttribute('content', '/Unlocked-SA/assets/unlocked-sa-social-cover.png');
   });
 
-  it('shows the provided brand assets and verified key shop address', () => {
+  it('shows the provided brand assets, key shop address and storefront hero', () => {
     renderAt('/');
     expect(screen.getByRole('link', { name: 'UNLOCKED SA home' }).querySelector('img')).toHaveAttribute('src', '/Unlocked-SA/assets/unlocked-sa-logo-mark.svg');
     expect(screen.getAllByText(/116 Rabie Street, Fontainebleau/).length).toBeGreaterThan(0);
-    expect(screen.getAllByRole('link', { name: /whatsapp us/i })[0]).toHaveAttribute('href', 'https://wa.me/27815395646');
-    expect(screen.getByRole('img', { name: /mobile locksmith workshop van/i })).toHaveAttribute('src', '/Unlocked-SA/assets/mobile-workshop-interior.jpg');
+    expect(screen.getByRole('link', { name: /whatsapp support/i })).toHaveAttribute('href', 'https://wa.me/27815395646');
+    expect(screen.getByRole('img', { name: /replacement car key being handed/i })).toHaveAttribute('src', '/Unlocked-SA/assets/car-key-handover.jpeg');
+  });
+
+  it('filters catalog listings from the header search suggestions', async () => {
+    const user = userEvent.setup();
+    renderAt('/');
+    await user.type(screen.getByRole('searchbox', { name: /search products/i }), 'USA-KEY-001');
+    await user.click(screen.getByRole('button', { name: /Remote key replacement USA-KEY-001/i }));
+    expect(await screen.findByText('01')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'View Remote key replacement details' })).toBeInTheDocument();
+    expect(screen.getByText((_, element) => element?.textContent === 'Showing 1 sample part')).toBeInTheDocument();
+  });
+
+  it('shows the product fitment details and prefilled WhatsApp enquiry', async () => {
+    const user = userEvent.setup();
+    renderAt('/products');
+    await user.click(screen.getByRole('button', { name: 'View Remote key replacement details' }));
+    expect(screen.getByRole('dialog', { name: 'Remote key replacement' })).toBeInTheDocument();
+    const dialog = screen.getByRole('dialog', { name: 'Remote key replacement' });
+    expect(within(dialog).getByText('Volkswagen')).toBeInTheDocument();
+    expect(within(dialog).getByRole('link', { name: /not sure if this fits/i })).toHaveAttribute('href', expect.stringContaining(encodeURIComponent('USA-KEY-001')));
+  });
+
+  it('adds sample products to the enquiry cart and updates its live count', async () => {
+    const user = userEvent.setup();
+    renderAt('/');
+    await user.click(screen.getByRole('button', { name: 'Add Remote key replacement to enquiry cart' }));
+    expect(screen.getByRole('dialog', { name: /shopping cart 1/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /send enquiry on whatsapp/i })).toHaveAttribute('href', expect.stringContaining('wa.me/27815395646'));
+    await user.click(screen.getByRole('button', { name: /close shopping cart/i }));
+    expect(screen.getByRole('button', { name: /open enquiry cart with 1 item/i })).toBeInTheDocument();
+  });
+
+  it('narrows catalog listings by vehicle make, model and year', async () => {
+    const user = userEvent.setup();
+    renderAt('/products');
+    expect(screen.getByRole('heading', { name: /Find your next key or part/i })).toBeInTheDocument();
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Vehicle make' }), 'Volkswagen');
+    expect(screen.getByRole('heading', { name: /Find your next key or part/i })).toBeInTheDocument();
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Vehicle model' }), 'Polo');
+    expect(screen.getByRole('heading', { name: /Find your next key or part/i })).toBeInTheDocument();
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Vehicle year' }), '2018');
+    expect(screen.getByText((_, element) => element?.textContent === 'Showing 1 sample part for Volkswagen Polo 2018')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'View Remote key replacement details' })).toBeInTheDocument();
   });
 });

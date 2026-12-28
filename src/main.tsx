@@ -4,6 +4,7 @@ import { HashRouter } from 'react-router-dom';
 import { FluentProvider, createLightTheme, type BrandVariants } from '@fluentui/react-components';
 import App from './app/App';
 import './styles/global.css';
+import './styles/storefront.css';
 
 const brandRamp: BrandVariants = {
   10: '#061a33', 20: '#09284c', 30: '#0d315c', 40: '#103968',
