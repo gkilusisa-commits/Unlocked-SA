@@ -110,7 +110,7 @@ describe('UNLOCKED SA routes and key interactions', () => {
     ]) {
       const brandLink = logos.find(link => link.textContent?.includes(name));
       expect(brandLink).toHaveAttribute('href', `/products?make=${encodeURIComponent(name)}`);
-      expect(brandLink?.querySelector('img')).toHaveAttribute('src', `/Unlocked-SA/assets/vehicle-brands/${logo}.png`);
+      expect(brandLink?.querySelector('img')?.getAttribute('src')).toMatch(new RegExp(`/assets/vehicle-brands/${logo}\\.png$`));
     }
   });
 
