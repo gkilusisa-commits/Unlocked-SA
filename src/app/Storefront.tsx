@@ -144,7 +144,18 @@ function LocationIcon() {
 }
 
 const featuredProducts = products.slice(0, 4);
-const shopMakes = ['Volkswagen', 'Toyota', 'Ford', 'BMW', 'Mercedes-Benz', 'Hyundai', 'Kia', 'Audi', 'Nissan', 'Mazda'];
+const shopMakes = [
+  { name: 'Volkswagen', logo: 'volkswagen' },
+  { name: 'Toyota', logo: 'toyota' },
+  { name: 'Ford', logo: 'ford' },
+  { name: 'BMW', logo: 'bmw' },
+  { name: 'Mercedes-Benz', logo: 'mercedes-benz' },
+  { name: 'Hyundai', logo: 'hyundai' },
+  { name: 'Kia', logo: 'kia' },
+  { name: 'Audi', logo: 'audi' },
+  { name: 'Nissan', logo: 'nissan' },
+  { name: 'Mazda', logo: 'mazda' }
+];
 
 export function StorefrontHomePage({ onAddToCart }: Pick<ProductActions, 'onAddToCart'>) {
   useStoreMeta('Automotive Keys, Remotes & Supplies', 'Browse sample car keys, remotes, key shells and locksmith supplies from UNLOCKED SA. Get local fitment help in South Africa.');
@@ -177,7 +188,7 @@ export function StorefrontHomePage({ onAddToCart }: Pick<ProductActions, 'onAddT
 
     <section className="brand-section">
       <div className="section-title"><span className="store-kicker">POPULAR FITMENT SEARCHES</span><h2>Shop by vehicle brand.</h2><p>Pick a make to narrow the catalog to sample products listed for that range.</p></div>
-      <div className="brand-grid">{shopMakes.map((make, index) => <Link key={make} to={`/products?make=${encodeURIComponent(make)}`} className="brand-tile"><span className={`brand-monogram monogram-${index % 5}`}>{make.slice(0, 2).toUpperCase()}</span><strong>{make}</strong><ArrowRightRegular aria-hidden="true" /></Link>)}</div>
+      <div className="brand-grid">{shopMakes.map(({ name, logo }) => <Link key={name} to={`/products?make=${encodeURIComponent(name)}`} className="brand-tile"><img className="brand-logo" src={asset(`assets/vehicle-brands/${logo}.png`)} alt="" loading="lazy" /><strong>{name}</strong><ArrowRightRegular aria-hidden="true" /></Link>)}</div>
     </section>
 
     <section className="featured-section">

@@ -89,11 +89,7 @@
 .brand-tile:hover { transform: translateY(-2px); border-color: #f0bf50; box-shadow: 0 8px 22px #172a4e10; }
 .brand-tile strong { flex: 1; color: #25364b; font-size: .78rem; }
 .brand-tile > svg { color: #9aa7b8; font-size: 16px; }
-.brand-monogram { display: grid; width: 37px; height: 37px; flex: 0 0 auto; place-items: center; border: 1px solid #dce3eb; border-radius: 50%; color: #27384e; font-size: .67rem; font-weight: 900; }
-.monogram-1 { border-radius: 6px; color: #bf2026; }
-.monogram-2 { border-color: #1e60af; color: #1e60af; }
-.monogram-3 { color: #555; }
-.monogram-4 { border-radius: 5px; color: #a23c39; }
+.brand-logo { width: 42px; height: 42px; flex: 0 0 42px; object-fit: contain; }
 .featured-section { max-width: none; padding-right: max(calc((100vw - 1188px)/2), 36px); padding-left: max(calc((100vw - 1188px)/2), 36px); background: #f5f7fa; }
 .featured-heading { max-width: 1188px; margin-right: auto; margin-left: auto; }
 .featured-heading .text-link { margin: 0; color: #956300; }
@@ -284,7 +280,7 @@
   .vehicle-finder .button { width: 100%; }
   .brand-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
   .brand-tile { min-height: 60px; padding: 8px; gap: 7px; }
-  .brand-monogram { width: 32px; height: 32px; }
+  .brand-logo { width: 34px; height: 34px; flex-basis: 34px; }
   .brand-tile strong { font-size: .69rem; }
   .catalog-grid { gap: 10px; }
   .catalog-product-image { height: 140px; }

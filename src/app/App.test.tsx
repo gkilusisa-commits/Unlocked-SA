@@ -92,6 +92,28 @@ describe('UNLOCKED SA routes and key interactions', () => {
     expect(screen.getByRole('img', { name: /replacement car key being handed/i })).toHaveAttribute('src', '/assets/car-key-handover.jpeg');
   });
 
+  it('pairs each supplied vehicle logo with its matching brand link', () => {
+    renderAt('/');
+    const logos = screen.getAllByRole('link').filter(link => link.classList.contains('brand-tile'));
+    expect(logos).toHaveLength(10);
+    for (const [name, logo] of [
+      ['Volkswagen', 'volkswagen'],
+      ['Toyota', 'toyota'],
+      ['Ford', 'ford'],
+      ['BMW', 'bmw'],
+      ['Mercedes-Benz', 'mercedes-benz'],
+      ['Hyundai', 'hyundai'],
+      ['Kia', 'kia'],
+      ['Audi', 'audi'],
+      ['Nissan', 'nissan'],
+      ['Mazda', 'mazda']
+    ]) {
+      const brandLink = logos.find(link => link.textContent?.includes(name));
+      expect(brandLink).toHaveAttribute('href', `/products?make=${encodeURIComponent(name)}`);
+      expect(brandLink?.querySelector('img')).toHaveAttribute('src', `/Unlocked-SA/assets/vehicle-brands/${logo}.png`);
+    }
+  });
+
   it('filters catalog listings from the header search suggestions', async () => {
     const user = userEvent.setup();
     renderAt('/');
