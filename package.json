@@ -9,6 +9,7 @@
     "build": "tsc -b && vite build",
     "build:pages": "tsc -b && vite build --base=/Unlocked-SA/",
     "test": "vitest run",
+    "test:api": "node --test api/test/assistant-chat.test.cjs",
     "test:watch": "vitest",
     "typecheck": "tsc -b --pretty false"
   },

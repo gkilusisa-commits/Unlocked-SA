@@ -12,6 +12,8 @@ import { services } from '../data/services';
 import type { Product } from '../data/products';
 import { faqs } from '../data/faqs';
 import { CartDrawer, CatalogPage, StorefrontHeader as Header, StorefrontHomePage as HomePage, type CartLine } from './Storefront';
+import { AssistantWidget } from './AssistantWidget';
+import { unlockedSaAssistant } from '../config/assistantTenants';
 import { SafeOpeningPage } from './SafeOpeningPage';
 
 const phone = '+27 81 539 5646';
@@ -157,5 +159,6 @@ export default function App() {
     <Route path="/contact" element={<ContactPage />} /><Route path="*" element={<NotFoundPage />} />
   </Routes></div><SiteFooter />
     {cartOpen && <CartDrawer lines={cartLines} onClose={() => setCartOpen(false)} onRemove={productId => setCartLines(current => current.filter(line => line.productId !== productId))} onQuantityChange={changeQuantity} />}
+    <AssistantWidget tenant={unlockedSaAssistant} />
   </>;
 }

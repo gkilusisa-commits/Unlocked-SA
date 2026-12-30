@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
@@ -13,7 +13,10 @@ function renderAt(path: string) {
   return render(<FluentProvider theme={createLightTheme(ramp)}><MemoryRouter initialEntries={[path]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><App /></MemoryRouter></FluentProvider>);
 }
 
-afterEach(() => cleanup());
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
 
 describe('UNLOCKED SA routes and key interactions', () => {
   it.each([
@@ -126,6 +129,53 @@ describe('UNLOCKED SA routes and key interactions', () => {
       expect(brandLink).toHaveAttribute('href', `/products?make=${encodeURIComponent(name)}`);
       expect(brandLink?.querySelector('img')?.getAttribute('src')).toMatch(new RegExp(`/assets/vehicle-brands/${logo}\\.png$`));
     }
+  });
+
+  it('opens the tenant assistant and marks deterministic API transport accurately', async () => {
+    const user = userEvent.setup();
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        reply: 'Please share your location.',
+        job: { service: 'Lockout', urgency: 'Standard' },
+        trace_id: 'trace-test',
+        transport: 'deterministic_fallback',
+        mode: 'server_fixture'
+      })
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    renderAt('/');
+    await user.click(screen.getByRole('button', { name: 'Ask UNLOCKED SA' }));
+    const dialog = screen.getByRole('dialog', { name: 'UNLOCKED SA' });
+    expect(within(dialog).getByRole('link', { name: '10111' })).toHaveAttribute('href', 'tel:10111');
+    await user.type(within(dialog).getByRole('textbox', { name: 'Describe what you need' }), 'I am locked out in Randburg');
+    await user.click(within(dialog).getByRole('button', { name: 'Send message' }));
+    expect(await within(dialog).findByText('API · deterministic fallback')).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledWith('/api/assistant/chat', expect.objectContaining({ method: 'POST' }));
+    expect(within(dialog).getByText('Lockout')).toBeInTheDocument();
+  });
+
+  it('keeps the assistant usable with a truthful local fallback when API is unavailable', async () => {
+    const user = userEvent.setup();
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')));
+    renderAt('/');
+    await user.click(screen.getByRole('button', { name: 'Ask UNLOCKED SA' }));
+    const dialog = screen.getByRole('dialog', { name: 'UNLOCKED SA' });
+    await user.type(within(dialog).getByRole('textbox', { name: 'Describe what you need' }), 'My child is trapped in a car');
+    await user.click(within(dialog).getByRole('button', { name: 'Send message' }));
+    expect(await within(dialog).findByText('Local fallback · request failed')).toBeInTheDocument();
+    expect(within(dialog).getByText(/call 10111 or 112 now/i)).toBeInTheDocument();
+  });
+
+  it('closes the assistant with Escape and restores focus to its launcher', async () => {
+    const user = userEvent.setup();
+    renderAt('/');
+    const launcher = screen.getByRole('button', { name: 'Ask UNLOCKED SA' });
+    await user.click(launcher);
+    expect(screen.getByRole('dialog', { name: 'UNLOCKED SA' })).toBeInTheDocument();
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog', { name: 'UNLOCKED SA' })).not.toBeInTheDocument();
+    expect(launcher).toHaveFocus();
   });
 
   it('filters catalog listings from the header search suggestions', async () => {

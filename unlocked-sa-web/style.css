@@ -1,0 +1,21 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.6 "Source Sans 3",Arial,sans-serif;background:#f5f2eb;color:#17222e}
+h1,h2,b,.lead{font-family:Bitter,Georgia,serif}
+.wrap{max-width:1040px;margin:auto;padding:0 22px}
+header,footer{background:#17222e;color:#fff;padding:64px 0}
+footer{padding:44px 0;margin-top:64px}
+h1{font-size:clamp(40px,8vw,72px);line-height:1.1;border-bottom:4px solid #a97f37;display:inline-block}
+.lead{font-size:26px;margin:18px 0 4px}
+.btn{display:inline-block;margin-top:24px;margin-right:8px;padding:11px 22px;background:#a97f37;color:#fff;text-decoration:none;font-weight:700}
+.btn.alt{background:none;border:1px solid #a97f37}
+section{margin-top:56px}
+h2{font-size:28px;margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;margin-top:22px;perspective:1000px}
+figure div{background:#fff;border:1px solid #d9d2c3;height:270px;padding:16px;transition:transform .35s,box-shadow .35s}
+figure:hover div{transform:rotateY(-6deg) rotateX(3deg) translateY(-4px);box-shadow:14px 18px 28px #17222e26}
+img{width:100%;height:100%;object-fit:contain}
+figcaption{padding-top:10px;font-size:15px;color:#55606b}
+figcaption b{display:block;color:#17222e;font-size:16px}
+ul,ol{padding-left:22px;margin-top:10px}
+@media (prefers-reduced-motion:reduce){figure div{transition:none}figure:hover div{transform:none}}
