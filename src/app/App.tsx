@@ -12,6 +12,7 @@ import { services } from '../data/services';
 import type { Product } from '../data/products';
 import { faqs } from '../data/faqs';
 import { CartDrawer, CatalogPage, StorefrontHeader as Header, StorefrontHomePage as HomePage, type CartLine } from './Storefront';
+import { SafeOpeningPage } from './SafeOpeningPage';
 
 const phone = '+27 81 539 5646';
 const tel = 'tel:+27815395646';
@@ -152,7 +153,7 @@ export default function App() {
   return <><a className="skip-link" href="#main-content" onClick={event => { event.preventDefault(); const main = document.getElementById('main-content'); main?.focus(); main?.scrollIntoView?.({ behavior: 'smooth' }); }}>Skip to content</a><Header cartCount={cartLines.reduce((sum, line) => sum + line.quantity, 0)} onOpenCart={() => setCartOpen(true)} /><div id="main-content" tabIndex={-1}><Routes>
     <Route path="/" element={<HomePage onAddToCart={addToCart} />} /><Route path="/services" element={<ServicesPage />} />
     <Route path="/about" element={<AboutPage />} /><Route path="/emergency-locksmith" element={<EmergencyPage />} />
-    <Route path="/products" element={<CatalogPage onAddToCart={addToCart} />} /><Route path="/faq" element={<FaqPage />} />
+    <Route path="/products" element={<CatalogPage onAddToCart={addToCart} />} /><Route path="/safes" element={<SafeOpeningPage />} /><Route path="/faq" element={<FaqPage />} />
     <Route path="/contact" element={<ContactPage />} /><Route path="*" element={<NotFoundPage />} />
   </Routes></div><SiteFooter />
     {cartOpen && <CartDrawer lines={cartLines} onClose={() => setCartOpen(false)} onRemove={productId => setCartLines(current => current.filter(line => line.productId !== productId))} onQuantityChange={changeQuantity} />}

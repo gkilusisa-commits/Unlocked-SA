@@ -17,11 +17,12 @@ afterEach(() => cleanup());
 
 describe('UNLOCKED SA routes and key interactions', () => {
   it.each([
-    ['/', 'Parts that fit'],
+    ['/', 'Keys, remotes and locksmith tools in Randburg'],
     ['/services', 'Every key service, under one roof.'],
     ['/about', 'Your locksmith, on the spot or in the shop.'],
     ['/emergency-locksmith', 'Locked out'],
     ['/products', 'Find your next key or part.'],
+    ['/safes', 'We open all kinds of safes.'],
     ['/faq', 'Frequently asked questions.'],
     ['/contact', 'Locked out']
   ])('renders %s', (path, heading) => {
@@ -39,7 +40,7 @@ describe('UNLOCKED SA routes and key interactions', () => {
     const user = userEvent.setup();
     renderAt('/');
     await user.click(screen.getByRole('button', { name: /shop by vehicle/i }));
-    expect(screen.getByRole('heading', { name: /Parts that fit/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Keys, remotes and locksmith tools in Randburg/i })).toBeInTheDocument();
   });
 
   it('uses the correct visible phone number and telephone href', () => {
@@ -84,12 +85,25 @@ describe('UNLOCKED SA routes and key interactions', () => {
     expect(document.querySelector('meta[property="og:image"]')).toHaveAttribute('content', '/assets/unlocked-sa-social-cover.png');
   });
 
+  it('shows all safe photos, catalogue download and safe-opening metadata', () => {
+    renderAt('/safes');
+    expect(document.title).toBe('Safe Opening Specialists | UNLOCKED SA');
+    expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toMatch(/safe opening/i);
+    expect(screen.getByRole('navigation', { name: 'Main navigation' }).querySelector('a[href="/safes"]')).toHaveAttribute('aria-current', 'page');
+    const photos = screen.getAllByRole('img');
+    expect(photos).toHaveLength(11);
+    expect(photos.every(photo => photo.getAttribute('alt') && photo.getAttribute('loading') === 'lazy')).toBe(true);
+    expect(screen.getByRole('link', { name: /download catalogue/i })).toHaveAttribute('href', '/assets/safes/Unlocked-SA-Catalogue.pdf');
+    expect(screen.getByRole('link', { name: /whatsapp: \+27 81 539 5646/i })).toHaveAttribute('href', 'https://wa.me/27815395646');
+    expect(screen.queryByText(/email/i)).not.toBeInTheDocument();
+  });
+
   it('shows the provided brand assets, key shop address and storefront hero', () => {
     renderAt('/');
     expect(screen.getByRole('link', { name: 'UNLOCKED SA home' }).querySelector('img')).toHaveAttribute('src', '/assets/unlocked-sa-logo-mark.svg');
     expect(screen.getAllByText(/116 Rabie Street, Fontainebleau/).length).toBeGreaterThan(0);
     expect(screen.getByRole('link', { name: /whatsapp support/i })).toHaveAttribute('href', 'https://wa.me/27815395646');
-    expect(screen.getByRole('img', { name: /replacement car key being handed/i })).toHaveAttribute('src', '/assets/car-key-handover.jpeg');
+    expect(screen.getByRole('img', { name: /key wall and locksmith tools/i })).toHaveAttribute('src', '/assets/banners/00-hero.jpg');
   });
 
   it('pairs each supplied vehicle logo with its matching brand link', () => {

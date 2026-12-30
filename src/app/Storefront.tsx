@@ -11,6 +11,7 @@ import {
   VehicleCarRegular
 } from '@fluentui/react-icons';
 import { productCategories, products, type Product, type ProductCategory, type VehicleFitment } from '../data/products';
+import { BannerCarousel } from './BannerCarousel';
 
 const whatsappUrl = 'https://wa.me/27815395646';
 const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
@@ -121,6 +122,7 @@ export function StorefrontHeader({ cartCount, onOpenCart }: StorefrontHeaderProp
           </div>
         </div>
         <Link to="/services">Locksmith services</Link>
+        <Link to="/safes" aria-current={location.pathname === '/safes' ? 'page' : undefined}>Safes We Open</Link>
         <Link to="/about">About</Link>
         <Link to="/faq">FAQ</Link>
         <Link to="/contact">Contact</Link>
@@ -164,19 +166,12 @@ export function StorefrontHomePage({ onAddToCart }: Pick<ProductActions, 'onAddT
 
   return <main className="storefront-home">
     <section className="store-hero">
-      <div className="store-hero-copy">
-        <span className="store-kicker"><i /> AUTOMOTIVE KEYS · PROGRAMMING · SUPPLIES</span>
-        <h1>Parts that fit.<br /><em>Keys that work.</em></h1>
-        <p>Find replacement keys, remotes, shells and locksmith essentials. Browse by vehicle or ask our local team to help check fitment.</p>
-        <div className="store-hero-actions"><button className="button button-amber" type="button" onClick={() => document.getElementById('vehicle-finder')?.scrollIntoView?.({ behavior: 'smooth' })}>Shop by vehicle <ArrowRightRegular aria-hidden="true" /></button><Link className="button button-white-outline" to="/products">Browse catalog</Link></div>
+      <BannerCarousel />
+      <div className="store-hero-actions">
+        <button className="button button-amber" type="button" onClick={() => document.getElementById('vehicle-finder')?.scrollIntoView?.({ behavior: 'smooth' })}>Shop by vehicle <ArrowRightRegular aria-hidden="true" /></button>
+        <Link className="button button-white-outline" to="/products">Browse catalog</Link>
         <a className="store-whatsapp-link" href={`${whatsappUrl}?text=${encodeURIComponent('Hi Unlocked SA, I need help finding a key or automotive part.')}`} target="_blank" rel="noreferrer">Need a hand? Chat with our team <ArrowRightRegular aria-hidden="true" /></a>
       </div>
-      <div className="store-hero-visual">
-        <img src={asset('assets/car-key-handover.jpeg')} alt="A replacement car key being handed to its owner" />
-        <div className="hero-visual-caption"><span>UNLOCKED SA</span><strong>Keys, tools &amp; auto essentials</strong><small>Randburg · South Africa</small></div>
-        <div className="hero-visual-chip"><ShieldLockRegular /><span>LOCAL<br />SUPPORT</span></div>
-      </div>
-      <div className="store-hero-watermark">UNLOCKED / AUTO</div>
     </section>
 
     <TrustRow />
